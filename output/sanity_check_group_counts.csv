@@ -1,0 +1,11 @@
+group,language,expected_n,expected_pct_f,observed_n,observed_pct_f,n_match,pct_match
+prof,russian,124,29,124,29,TRUE,TRUE
+stud,russian,118,22.9,118,22.9,TRUE,TRUE
+gpt4,russian,134,15.7,134,15.7,TRUE,TRUE
+llama,russian,125,19.2,125,19.2,TRUE,TRUE
+mistral,russian,136,16.9,136,16.9,TRUE,TRUE
+prof,croatian,139,43.2,139,43.2,TRUE,TRUE
+stud,croatian,133,35.3,133,35.3,TRUE,TRUE
+gpt4,croatian,122,13.9,122,13.9,TRUE,TRUE
+llama,croatian,132,11.4,132,11.4,TRUE,TRUE
+mistral,croatian,126,17.5,126,17.5,TRUE,TRUE

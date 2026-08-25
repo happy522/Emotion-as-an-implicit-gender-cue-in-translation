@@ -1,0 +1,5 @@
+language,comparison,chisq,df,p_value
+Russian,M0 vs M1 (RQ2: emotion matters?),5.918132301940659,3,0.11566191561221195
+Russian,M1 vs M2 (RQ4: group modulates emotion effect?),24.46611018589499,12,0.017565584148721895
+Croatian,M0 vs M1 (RQ2: emotion matters?),7.614310043166938,3,0.054692950143294075
+Croatian,M1 vs M2 (RQ4: group modulates emotion effect?),14.441031858852682,12,0.27343544902716255

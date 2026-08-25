@@ -1,0 +1,5 @@
+language,comparison,preferred_model,elpd_diff_vs_preferred,dse,weight_preferred
+Russian,M0 vs M1 (RQ2),m0,0.0,0.0,0.56
+Russian,M1 vs M2 (RQ4),m2,-1.0,4.1,0.56
+Croatian,M0 vs M1 (RQ2),m1,-0.0,2.1,0.62
+Croatian,M1 vs M2 (RQ4),m1,0.0,0.0,0.87

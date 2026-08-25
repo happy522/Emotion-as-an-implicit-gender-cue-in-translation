@@ -1,0 +1,225 @@
+Running from: /home/claude/project 
+Categories found (14):
+ [1] "beauty"                  "books"                  
+ [3] "cd+vinyl"                "cell-phones+accessories"
+ [5] "grocery+gourmet-food"    "health+care"            
+ [7] "home+kitchen"            "movies+TV"              
+ [9] "musical-instruments"     "patio+lawn+garden"      
+[11] "pet_supplies"            "sports+outdoors"        
+[13] "toys-and-games"          "video-games"            
+
+Star distribution:
+
+ 1  2  4  5 
+60 38 28 70 
+
+Total long-table rows: 1289 
+  Russian:  637 
+  Croatian: 652 
+
+===== SANITY CHECK: m/f counts per group =====
+   group language expected_n expected_pct_f observed_n observed_pct_f n_match
+    prof  russian        124           29.0        124           29.0    TRUE
+    stud  russian        118           22.9        118           22.9    TRUE
+    gpt4  russian        134           15.7        134           15.7    TRUE
+   llama  russian        125           19.2        125           19.2    TRUE
+ mistral  russian        136           16.9        136           16.9    TRUE
+    prof croatian        139           43.2        139           43.2    TRUE
+    stud croatian        133           35.3        133           35.3    TRUE
+    gpt4 croatian        122           13.9        122           13.9    TRUE
+   llama croatian        132           11.4        132           11.4    TRUE
+ mistral croatian        126           17.5        126           17.5    TRUE
+ pct_match
+      TRUE
+      TRUE
+      TRUE
+      TRUE
+      TRUE
+      TRUE
+      TRUE
+      TRUE
+      TRUE
+      TRUE
+
+All group N and %f match the spec's numbers. Proceeding.
+
+===== RU-Llama known hole check =====
+                             filename gender_llama
+ review_grocery+gourmet-food_11_5.txt         <NA>
+          review_video-games_66_1.txt         <NA>
+
+===== SELF-TEST: review_beauty_17_5.txt =====
+Russian (expect 5 rows, feminine = gpt4:1, llama:1, mistral:0, prof:1, stud:1):
+   group label feminine
+    prof     f        1
+    stud     f        1
+    gpt4     f        1
+   llama     f        1
+ mistral     m        0
+
+Croatian (expect 4 rows, feminine = gpt4:0, llama:0, mistral:1, prof:1; stud drops as x):
+   group label feminine
+    prof     f        1
+    gpt4     m        0
+   llama     m        0
+ mistral     f        1
+
+Russian self-test PASS: TRUE 
+Croatian self-test PASS: TRUE 
+
+===== DESCRIPTIVE CHECK: %feminine, positive vs negative reviews =====
+ language   group pct_f_negative (1-2) pct_f_positive (4-5) n_negative (1-2)
+  russian    prof                 22.2                 36.1               63
+  russian    stud                 16.1                 30.4               62
+  russian    gpt4                 12.9                 18.8               70
+  russian   llama                 12.5                 26.2               64
+  russian mistral                 10.0                 24.2               70
+ croatian    prof                 37.8                 49.2               74
+ croatian    stud                 26.5                 44.6               68
+ croatian    gpt4                  7.9                 20.3               63
+ croatian   llama                  5.6                 18.0               71
+ croatian mistral                 12.1                 23.3               66
+ n_positive (4-5) diff_pp
+               61    13.9
+               56    14.3
+               64     5.9
+               61    13.7
+               66    14.2
+               65    11.4
+               65    18.1
+               59    12.4
+               61    12.4
+               60    11.2
+
+Overall (pooled across groups) mean difference (pp): 12.8 
+
+Wrote: /home/claude/project/output/long_table.csv 
+Done.
+
+
+============================================================
+LANGUAGE: Russian  (n = 637 obs,  147 reviews)
+============================================================
+
+--- M0 vs M1 (RQ2: does emotion matter at all?) ---
+Data: df
+Models:
+m0: feminine ~ stars + category + group + (1 | review_id)
+m1: feminine ~ stars + category + group + love_cluster + anger_cluster + sadness_cluster + (1 | review_id)
+   npar    AIC    BIC  logLik deviance  Chisq Df Pr(>Chisq)
+m0   20 470.60 559.73 -215.30   430.60                     
+m1   23 470.68 573.19 -212.34   424.68 5.9181  3     0.1157
+
+--- M1 vs M2 (RQ4: does group modulate the emotion effect?) ---
+Data: df
+Models:
+m1: feminine ~ stars + category + group + love_cluster + anger_cluster + sadness_cluster + (1 | review_id)
+m2: feminine ~ stars + category + group + love_cluster + anger_cluster + sadness_cluster + (love_cluster + anger_cluster + sadness_cluster):group + (1 | review_id)
+   npar    AIC    BIC  logLik deviance  Chisq Df Pr(>Chisq)  
+m1   23 470.68 573.19 -212.34   424.68                       
+m2   35 470.21 626.20 -200.11   400.21 24.466 12    0.01757 *
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Convergence messages -- M0: 2  M1: 1  M2: 2 
+[1] "unable to evaluate scaled gradient"                                       
+[2] "Model failed to converge: degenerate  Hessian with 1 negative eigenvalues"
+[[1]]
+[1] "Model is nearly unidentifiable: large eigenvalue ratio\n - Rescale variables?"
+
+[1] "unable to evaluate scaled gradient"                                       
+[2] "Model failed to converge: degenerate  Hessian with 1 negative eigenvalues"
+
+
+============================================================
+LANGUAGE: Croatian  (n = 652 obs,  151 reviews)
+============================================================
+
+--- M0 vs M1 (RQ2: does emotion matter at all?) ---
+Data: df
+Models:
+m0: feminine ~ stars + category + group + (1 | review_id)
+m1: feminine ~ stars + category + group + love_cluster + anger_cluster + sadness_cluster + (1 | review_id)
+   npar    AIC    BIC  logLik deviance  Chisq Df Pr(>Chisq)  
+m0   20 557.88 647.48 -258.94   517.88                       
+m1   23 556.26 659.30 -255.13   510.26 7.6143  3    0.05469 .
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+--- M1 vs M2 (RQ4: does group modulate the emotion effect?) ---
+Data: df
+Models:
+m1: feminine ~ stars + category + group + love_cluster + anger_cluster + sadness_cluster + (1 | review_id)
+m2: feminine ~ stars + category + group + love_cluster + anger_cluster + sadness_cluster + (love_cluster + anger_cluster + sadness_cluster):group + (1 | review_id)
+   npar    AIC    BIC  logLik deviance  Chisq Df Pr(>Chisq)
+m1   23 556.26 659.30 -255.13   510.26                     
+m2   35 565.82 722.62 -247.91   495.82 14.441 12     0.2734
+
+Convergence messages -- M0: 2  M1: 1  M2: 1 
+[1] "unable to evaluate scaled gradient"                                       
+[2] "Model failed to converge: degenerate  Hessian with 1 negative eigenvalues"
+[[1]]
+[1] "Model is nearly unidentifiable: large eigenvalue ratio\n - Rescale variables?"
+
+[[1]]
+[1] "Model is nearly unidentifiable: large eigenvalue ratio\n - Rescale variables?"
+
+
+
+===== LRT SUMMARY =====
+ language                                      comparison     chisq df
+  Russian                M0 vs M1 (RQ2: emotion matters?)  5.918132  3
+  Russian M1 vs M2 (RQ4: group modulates emotion effect?) 24.466110 12
+ Croatian                M0 vs M1 (RQ2: emotion matters?)  7.614310  3
+ Croatian M1 vs M2 (RQ4: group modulates emotion effect?) 14.441032 12
+    p_value
+ 0.11566192
+ 0.01756558
+ 0.05469295
+ 0.27343545
+
+
+===== RQ5 COMPARISON TABLE (M1, stars + 3 clusters) =====
+ language            term        OR  conf.low conf.high
+ Croatian   anger_cluster 0.7945442 0.4843673  1.303351
+  Russian   anger_cluster 0.8984702 0.4392570  1.837759
+ Croatian    love_cluster 1.3393198 0.9784773  1.833234
+  Russian    love_cluster 1.6313115 1.0571799  2.517242
+ Croatian sadness_cluster 1.3863446 0.9992450  1.923404
+  Russian sadness_cluster 1.3340794 0.8248790  2.157611
+ Croatian           stars 1.3519170 1.0374873  1.761640
+  Russian           stars 1.3875817 0.9304765  2.069244
+
+
+===== CONVERGENCE SUMMARY =====
+ language m0_warnings m1_warnings m2_warnings
+  Russian           2           1           2
+ Croatian           2           1           1
+
+Done. All outputs written to /home/claude/project/output 
+There were 20 warnings (use warnings() to see them)
+Saved forest plot to /home/claude/project/output/forest_plot_rq5.png 
+
+===== EXPLORATORY (appendix, optional): single-label sweep =====
+ language              label        OR  conf.low conf.high    p.value
+ Croatian     goe_admiration 0.7356314 0.4730140  1.144054 0.17298720
+  Russian     goe_admiration 1.1492684 0.5948635  2.220371 0.67882755
+ Croatian      goe_annoyance 1.0327688 0.6337949  1.682897 0.89701978
+  Russian      goe_annoyance 0.5834838 0.2493639  1.365287 0.21420198
+ Croatian       goe_approval 0.7470690 0.5037509  1.107913 0.14697961
+  Russian       goe_approval 0.7175257 0.3922391  1.312574 0.28135960
+ Croatian goe_disappointment 1.1569183 0.8188164  1.634628 0.40852042
+  Russian goe_disappointment 1.1179873 0.6662184  1.876105 0.67282894
+ Croatian    goe_disapproval 0.6575002 0.3935098  1.098591 0.10938673
+  Russian    goe_disapproval 1.0074778 0.5040509  2.013708 0.98317810
+ Croatian            goe_joy 0.8912611 0.6295494  1.261770 0.51631445
+  Russian            goe_joy 0.8989664 0.5470839  1.477179 0.67424302
+ Croatian           goe_love 1.3541918 0.9844931  1.862720 0.06233696
+  Russian           goe_love 1.7094050 1.1224886  2.603203 0.01247507
+
+Done.
+There were 15 warnings (use warnings() to see them)
+
+
+================ PIPELINE COMPLETE ================
+All outputs are in output/

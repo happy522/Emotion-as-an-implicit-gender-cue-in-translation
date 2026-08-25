@@ -1,0 +1,18 @@
+
+============================================================
+LANGUAGE: Russian  (n=637 obs, 147 reviews)
+============================================================
+
+Fitting m0 ...
+Modeling the probability that feminine==1
+Initializing NUTS using jitter+adapt_diag...
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [Intercept, stars, category, group, 1|review_id_sigma, 1|review_id_offset]
+Sampling 4 chains for 1_500 tune and 1_500 draw iterations (6_000 + 6_000 draws total) took 39 seconds.
+  m0: max r_hat = 1.004 (OK)
+
+Fitting m1 ...
+Modeling the probability that feminine==1
+Initializing NUTS using jitter+adapt_diag...
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [Intercept, stars, category, group, love_cluster, anger_cluster, sadness_cluster, 1|review_id_sigma, 1|review_id_offset]
