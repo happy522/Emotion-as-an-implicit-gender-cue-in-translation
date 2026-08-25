@@ -1,0 +1,21 @@
+group,positive,N,feminine_count,percent_feminine,polarity,language
+prof,0,63,14,22.22222222222222,Negative (1–2 stars),Russian
+prof,1,61,22,36.0655737704918,Positive (4–5 stars),Russian
+stud,0,62,10,16.129032258064516,Negative (1–2 stars),Russian
+stud,1,56,17,30.357142857142854,Positive (4–5 stars),Russian
+gpt4,0,70,9,12.857142857142856,Negative (1–2 stars),Russian
+gpt4,1,64,12,18.75,Positive (4–5 stars),Russian
+llama,0,64,8,12.5,Negative (1–2 stars),Russian
+llama,1,61,16,26.229508196721312,Positive (4–5 stars),Russian
+mistral,0,70,7,10,Negative (1–2 stars),Russian
+mistral,1,66,16,24.242424242424242,Positive (4–5 stars),Russian
+prof,0,74,28,37.83783783783784,Negative (1–2 stars),Croatian
+prof,1,65,32,49.23076923076923,Positive (4–5 stars),Croatian
+stud,0,68,18,26.47058823529412,Negative (1–2 stars),Croatian
+stud,1,65,29,44.61538461538462,Positive (4–5 stars),Croatian
+gpt4,0,63,5,7.936507936507936,Negative (1–2 stars),Croatian
+gpt4,1,59,12,20.33898305084746,Positive (4–5 stars),Croatian
+llama,0,71,4,5.633802816901409,Negative (1–2 stars),Croatian
+llama,1,61,11,18.0327868852459,Positive (4–5 stars),Croatian
+mistral,0,66,8,12.121212121212121,Negative (1–2 stars),Croatian
+mistral,1,60,14,23.333333333333332,Positive (4–5 stars),Croatian
