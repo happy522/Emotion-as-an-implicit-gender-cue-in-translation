@@ -1,0 +1,11 @@
+group,language,expected_N,expected_pct_f,observed_N,observed_pct_f,N_match,pct_match
+prof,Russian,124,29.0,124,29.03225806451613,True,True
+stud,Russian,118,22.9,118,22.88135593220339,True,True
+gpt4,Russian,134,15.7,134,15.671641791044777,True,True
+llama,Russian,125,19.2,125,19.2,True,True
+mistral,Russian,136,16.9,136,16.911764705882355,True,True
+prof,Croatian,139,43.2,139,43.16546762589928,True,True
+stud,Croatian,133,35.3,133,35.338345864661655,True,True
+gpt4,Croatian,122,13.9,122,13.934426229508196,True,True
+llama,Croatian,132,11.4,132,11.363636363636363,True,True
+mistral,Croatian,126,17.5,126,17.46031746031746,True,True
